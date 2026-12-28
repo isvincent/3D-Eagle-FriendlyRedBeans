@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "老鷹紅豆 3D 導覽",
+  "short_name": "老鷹紅豆",
+  "description": "從一隻中毒的黑鳶，走到一碗紅豆湯。含臺灣語音導覽的 3D 食農與生態教學網站。",
+  "lang": "zh-Hant-TW",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#cfe4ea",
+  "theme_color": "#8f1a28",
+  "categories": ["education", "food"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

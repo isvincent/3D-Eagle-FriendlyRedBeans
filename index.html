@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>老鷹紅豆 3D 導覽｜一包紅豆，為什麼叫老鷹？</title>
+<meta name="description" content="走進屏東平原的 3D 田區，認識老鷹紅豆的緣起、黑鳶生態、機器播種、自然落葉採收與品種特色。含臺灣語音自動導覽與可操作的教學儀表板。">
+<meta name="theme-color" content="#8f1a28">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="老鷹紅豆">
+<meta property="og:title" content="老鷹紅豆 3D 導覽">
+<meta property="og:description" content="從一隻中毒的黑鳶，走到一碗紅豆湯。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="vendor/fonts/goround.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }</script>
+</head>
+<body class="intro">
+<canvas id="stage" tabindex="0" aria-label="老鷹紅豆 3D 場景。拖曳旋轉，滾輪或雙指縮放。"></canvas>
+<div id="hots" aria-label="場景中的互動點"></div>
+
+<section id="intro" aria-labelledby="introTitle">
+  <div class="intro-in">
+    <h1 id="introTitle">老鷹紅豆</h1>
+    <p class="intro-lead">一包紅豆，為什麼叫老鷹？走進屏東平原的田區，從一隻中毒的黑鳶，走到一碗紅豆湯。</p>
+    <div class="intro-act">
+      <button id="startTour" class="btn primary big" type="button" disabled>開始語音導覽</button>
+      <button id="startFree" class="btn big" type="button" disabled>自己逛</button>
+    </div>
+    <p id="loadMsg" class="intro-note" role="status">正在整地、播種、放飛黑鳶…</p>
+  </div>
+</section>
+
+<header id="top">
+  <button id="brand" type="button" aria-label="老鷹紅豆，回到全景">老鷹紅豆</button>
+  <nav id="tools" aria-label="工具">
+    <button data-t="home" type="button"><svg viewBox="0 0 24 24"><path d="M3 9V4h5M21 9V4h-5M3 15v5h5M21 15v5h-5"/><circle cx="12" cy="12" r="2.4"/></svg><span>全景</span></button>
+    <button data-t="kite" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M1.500 9c4-2 7-1.500 9 1l1.500-1.500L13.500 10c2-2.500 5-3 9-1-3.500.4-6 1.800-7.500 4l2 6-5-2.400L7 19l2-6C7.500 10.800 5 9.400 1.500 9z"/></svg><span>老鷹視角</span></button>
+    <button data-t="sky" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100"/></svg><span id="skyName">白天</span></button>
+    <button data-t="map" type="button"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.500V20l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20"/></svg><span>地圖</span></button>
+    <button data-t="quiz" type="button"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8.500 8.500l1.500 1.500 3-3M8.500 15l1.500 1.500 3-3M15 9h1.500M15 15.500h1.500"/></svg><span>測驗</span></button>
+    <button data-t="sound" type="button" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5M21 9.500l-5 5"/></svg><span>音效</span></button>
+    <button data-t="more" type="button"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>設定</span></button>
+  </nav>
+</header>
+
+<aside id="panel" aria-label="站點說明">
+  <button id="grip" type="button" aria-expanded="true" aria-controls="pbody"><span class="sr">收合或展開說明</span></button>
+  <div class="phead"><span class="wtag" id="pnum"></span><div><h2 id="ptitle"></h2><p id="plead"></p></div></div>
+  <div class="tabs" role="tablist"><button role="tab" id="tabInfo" aria-controls="pinfo" type="button">解說</button><button role="tab" id="tabDash" aria-controls="pdash" type="button">儀表板</button></div>
+  <div id="pbody"><div id="pinfo" role="tabpanel" aria-labelledby="tabInfo"></div><div id="pdash" role="tabpanel" aria-labelledby="tabDash"></div></div>
+</aside>
+
+<section id="talk" hidden aria-live="polite" aria-label="人物對話">
+  <div class="talk-top"><strong id="talkName"></strong><button id="talkClose" type="button" aria-label="結束對話">×</button></div>
+  <p id="talkText"></p><div id="talkQ"></div>
+</section>
+
+<footer id="dock">
+  <p id="caption" aria-live="off"></p>
+  <div class="dockrow">
+    <div class="ctl">
+      <button id="prev" type="button" aria-label="上一站"><svg viewBox="0 0 24 24"><path d="M18 5.500 8.500 12l9.500 6.500zM6 5.500v13"/></svg></button>
+      <button id="play" type="button" aria-label="播放導覽"><svg viewBox="0 0 24 24"><path class="p1" d="M7 4.500 19 12 7 19.500z"/><path class="p2" d="M7.500 5v14M16.500 5v14"/></svg></button>
+      <button id="next" type="button" aria-label="下一站"><svg viewBox="0 0 24 24"><path d="M6 5.500 15.500 12 6 18.500zM18 5.500v13"/></svg></button>
+    </div>
+    <ol id="strip" aria-label="導覽站點"></ol>
+  </div>
+  <div id="prog" aria-hidden="true"><i></i></div>
+</footer>
+
+<div id="toast" role="status"></div>
+
+<dialog id="dMap" class="wide"><div class="dhead"><h2>故事發生在哪裡</h2><button class="x" type="button" aria-label="關閉">×</button></div>
+  <div class="mapgrid"><div id="map"></div><div class="mapside"><div class="row"><button class="btn sm" data-m="pt" type="button">屏東平原</button><button class="btn sm" data-m="tw" type="button">全臺灣</button><button class="btn sm" data-m="photo" type="button">衛星影像</button></div><p id="mapNote" class="note">位置以鄉鎮為單位，不是精確田區。</p><ul id="mapList"></ul></div></div></dialog>
+<dialog id="dQuiz"><div class="dhead"><h2>老鷹紅豆小測驗</h2><button class="x" type="button" aria-label="關閉">×</button></div><div id="quiz"></div></dialog>
+<dialog id="dMore"><div class="dhead"><h2>設定與資料來源</h2><button class="x" type="button" aria-label="關閉">×</button></div><div id="more"></div></dialog>
+
+<noscript><p style="padding:2rem">這個 3D 導覽需要啟用 JavaScript。</p></noscript>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
